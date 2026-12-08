@@ -1,4 +1,4 @@
-name: Publish public preview
+name: Publish public journal
 
 on:
   push:
@@ -21,9 +21,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-      - name: Build public-only preview
+      - name: Check public content and generated pages twice
         run: |
+          python3 scripts/test_public.py
           python3 scripts/build_pages.py
+          node --check _site/static/theme.js
           node --check _site/static/app.js
       - uses: actions/upload-pages-artifact@v3
         with:
