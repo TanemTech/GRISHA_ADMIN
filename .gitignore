@@ -1,0 +1,9 @@
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+.env
+*.sqlite3
+.DS_Store
+
+test-output/
